@@ -22,4 +22,10 @@ public interface AddressRepository extends JpaRepository<Address, Long> {
     List<Address> findByStudentId(Long studentId);
 
     void deleteByStudentId(Long studentId);
+
+    List<Address> findByDonationId(Long donationId);
+
+    List<Address> findByDonationIdIn(Collection<Long> donationIds);
+
+    void deleteByDonationId(Long donationId);
 }

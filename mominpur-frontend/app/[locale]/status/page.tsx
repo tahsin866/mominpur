@@ -227,7 +227,7 @@ export default function StatusPage() {
                   />
                 )}
 
-                <EventCard name={result.name} phone={result.phone} guestCount={result.guestCount} studyFrom={result.studyFrom} studyTo={result.studyTo} fatherName={result.fatherName} />
+                <EventCard id={result.id} name={result.name} phone={result.phone} guestCount={result.guestCount} studyFrom={result.studyFrom} studyTo={result.studyTo} fatherName={result.fatherName} />
               </>
             )}
             {result.status === "REJECTED" && (

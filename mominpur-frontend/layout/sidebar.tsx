@@ -28,6 +28,15 @@ const menuItems = [
     ),
   },
   {
+    label: "অনুদান",
+    href: "/dashboard/donations",
+    icon: (
+      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8.25v13.5m0-13.5a2.25 2.25 0 10-2.25-2.25A2.25 2.25 0 0012 8.25zm0 0a2.25 2.25 0 102.25-2.25A2.25 2.25 0 0012 8.25zM3.75 12h16.5v8.25a.75.75 0 01-.75.75H4.5a.75.75 0 01-.75-.75V12zM3 8.25h18v3.375a.375.375 0 01-.375.375H3.375A.375.375 0 013 11.625V8.25z" />
+      </svg>
+    ),
+  },
+  {
     label: "ছবি পরিচালনা",
     href: "/dashboard/photos",
     icon: (

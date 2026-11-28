@@ -6,6 +6,7 @@ import html2canvas from "html2canvas-pro";
 import { useLang } from "@/lib/i18n/LanguageProvider";
 
 interface EventCardProps {
+  id: number;
   name: string;
   phone: string;
   guestCount: number;
@@ -14,7 +15,7 @@ interface EventCardProps {
   fatherName: string;
 }
 
-export default function EventCard({ name, phone, guestCount, studyFrom, studyTo, fatherName }: EventCardProps) {
+export default function EventCard({ id, name, phone, guestCount, studyFrom, studyTo, fatherName }: EventCardProps) {
   const { t, num, fmt, fonts, href } = useLang();
   const cardRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
@@ -77,6 +78,19 @@ export default function EventCard({ name, phone, guestCount, studyFrom, studyTo,
       borderRadius: "100px",
       marginBottom: "12px",
       fontWeight: 600,
+    },
+    idBadge: {
+      position: "absolute" as const,
+      top: "14px",
+      right: "16px",
+      fontSize: "11px",
+      fontWeight: 700,
+      letterSpacing: "0.5px",
+      color: "#FFFFFF",
+      backgroundColor: "rgba(255,255,255,0.15)",
+      border: "1px solid rgba(255,255,255,0.3)",
+      padding: "3px 10px",
+      borderRadius: "100px",
     },
     organizationName: {
       fontSize: "20px",
@@ -212,6 +226,8 @@ export default function EventCard({ name, phone, guestCount, studyFrom, studyTo,
           {/* Top Header Bar */}
           <div style={styles.header}>
             <div style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.05, backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'0 0 20 20\'%3%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3%3Cpath d=\'M0 0h20L10 10z\'/%3%3C/g%3%3C/svg%3%3E")'}}></div>
+
+            <div style={styles.idBadge}>{t.eventCard.idLabel} #{id}</div>
 
             <div style={{position: 'relative', zIndex: 1}}>
               <div style={styles.headerBadge}>{t.eventCard.badge}</div>

@@ -67,6 +67,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/messages/submit").permitAll()
                 // পাবলিক: ট্রানজেকশন সাবমিট
                 .requestMatchers(HttpMethod.POST, "/api/transactions/submit").permitAll()
+                // পাবলিক: অনুদান সাবমিট ও ব্যাংক হিসাবের তালিকা
+                .requestMatchers(HttpMethod.POST, "/api/donations/submit").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/donations/bank-accounts").permitAll()
                 // বাকি সব authenticated — অ্যাডমিন অপারেশন
                 .anyRequest().authenticated()
             )
