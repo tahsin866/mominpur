@@ -18,6 +18,8 @@ interface StatusResult {
   studyFrom: string;
   studyTo: string;
   fatherName: string;
+  boothNumber: number | null;
+  serialNumber: number | null;
 }
 
 const MAX_GUESTS = 2;
@@ -227,7 +229,17 @@ export default function StatusPage() {
                   />
                 )}
 
-                <EventCard id={result.id} name={result.name} phone={result.phone} guestCount={result.guestCount} studyFrom={result.studyFrom} studyTo={result.studyTo} fatherName={result.fatherName} />
+                <EventCard
+                  id={result.id}
+                  name={result.name}
+                  phone={result.phone}
+                  guestCount={result.guestCount}
+                  studyFrom={result.studyFrom}
+                  studyTo={result.studyTo}
+                  fatherName={result.fatherName}
+                  boothNumber={result.boothNumber}
+                  serialNumber={result.serialNumber}
+                />
               </>
             )}
             {result.status === "REJECTED" && (

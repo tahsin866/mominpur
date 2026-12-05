@@ -235,6 +235,8 @@ const en: Dictionary = {
     downloadButton: "Download your digital invitation card",
     badge: "Invitation Card",
     idLabel: "ID",
+    boothLabel: "Booth",
+    serialLabel: "Serial",
     organization: "ITTIHAD-E-ABNAYE MUMINPUR",
     eventName: "Grand Reunion 2026",
     greeting: "Respected Honoree,",

@@ -13,9 +13,11 @@ interface EventCardProps {
   studyFrom: string;
   studyTo: string;
   fatherName: string;
+  boothNumber?: number | null;
+  serialNumber?: number | null;
 }
 
-export default function EventCard({ id, name, phone, guestCount, studyFrom, studyTo, fatherName }: EventCardProps) {
+export default function EventCard({ id, name, phone, guestCount, studyFrom, studyTo, fatherName, boothNumber, serialNumber }: EventCardProps) {
   const { t, num, fmt, fonts, href } = useLang();
   const cardRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
@@ -79,18 +81,36 @@ export default function EventCard({ id, name, phone, guestCount, studyFrom, stud
       marginBottom: "12px",
       fontWeight: 600,
     },
-    idBadge: {
-      position: "absolute" as const,
-      top: "14px",
-      right: "16px",
-      fontSize: "11px",
-      fontWeight: 700,
-      letterSpacing: "0.5px",
-      color: "#FFFFFF",
-      backgroundColor: "rgba(255,255,255,0.15)",
-      border: "1px solid rgba(255,255,255,0.3)",
-      padding: "3px 10px",
-      borderRadius: "100px",
+    infoStrip: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "10px 16px",
+      backgroundColor: "#F0FDF4",
+      borderBottom: "1px dashed #DCFCE7",
+    },
+    infoItem: {
+      display: "flex",
+      flexDirection: "column" as const,
+      alignItems: "center",
+      padding: "0 16px",
+    },
+    infoLabel: {
+      fontSize: "10px",
+      fontWeight: 600,
+      letterSpacing: "1px",
+      textTransform: "uppercase" as const,
+      color: "#059669",
+    },
+    infoValue: {
+      fontSize: "16px",
+      fontWeight: 800,
+      color: "#0A3D2A",
+    },
+    infoDivider: {
+      width: "1px",
+      height: "28px",
+      backgroundColor: "#DCFCE7",
     },
     organizationName: {
       fontSize: "20px",
@@ -227,13 +247,33 @@ export default function EventCard({ id, name, phone, guestCount, studyFrom, stud
           <div style={styles.header}>
             <div style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.05, backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'0 0 20 20\'%3%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3%3Cpath d=\'M0 0h20L10 10z\'/%3%3C/g%3%3C/svg%3%3E")'}}></div>
 
-            <div style={styles.idBadge}>{t.eventCard.idLabel} #{id}</div>
-
             <div style={{position: 'relative', zIndex: 1}}>
               <div style={styles.headerBadge}>{t.eventCard.badge}</div>
               <div style={styles.organizationName}>{t.eventCard.organization}</div>
               <div style={styles.eventName}>{t.eventCard.eventName}</div>
             </div>
+          </div>
+
+          {/* ID / Booth / Serial strip */}
+          <div style={styles.infoStrip}>
+            <div style={styles.infoItem}>
+              <span style={styles.infoLabel}>{t.eventCard.idLabel}</span>
+              <span style={styles.infoValue}>#{id}</span>
+            </div>
+            {boothNumber != null && (
+              <>
+                <div style={styles.infoDivider}></div>
+                <div style={styles.infoItem}>
+                  <span style={styles.infoLabel}>{t.eventCard.boothLabel}</span>
+                  <span style={styles.infoValue}>{boothNumber}</span>
+                </div>
+                <div style={styles.infoDivider}></div>
+                <div style={styles.infoItem}>
+                  <span style={styles.infoLabel}>{t.eventCard.serialLabel}</span>
+                  <span style={styles.infoValue}>{serialNumber}</span>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Body */}

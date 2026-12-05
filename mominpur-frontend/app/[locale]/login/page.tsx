@@ -53,11 +53,11 @@ export default function Login() {
 
       // সফলভাবে লগইন হলে (AuthResponse) টোকেন বা ইউজার ডাটা লোকালস্টোরেজে সেভ করতে পারেন
       sessionStorage.setItem("user", JSON.stringify(data));
-      
+
       alert("লগইন সফল হয়েছে!");
-      
-      // ড্যাশবোর্ডে রিডায়রেক্ট
-      router.push("/dashboard");
+
+      // VOLUNTEER-দের সরাসরি চেক-ইন পেজে, বাকি সবাইকে ড্যাশবোর্ডে
+      router.push(data.role === "VOLUNTEER" ? "/dashboard/checkin" : "/dashboard");
       
     } catch (err: any) {
       setError(err.message || "সার্ভারের সাথে যোগাযোগ করা যাচ্ছে না");

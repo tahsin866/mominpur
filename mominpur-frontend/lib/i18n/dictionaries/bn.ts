@@ -237,6 +237,8 @@ const bn = {
     downloadButton: "ডিজিটাল আমন্ত্রণ পত্রটি ডাউনলোড করুন",
     badge: "আমন্ত্রণ পত্র",
     idLabel: "আইডি",
+    boothLabel: "বুথ",
+    serialLabel: "সিরিয়াল",
     organization: "ইত্তেহাদে আবনায়ে মুমিনপুর",
     eventName: "গ্রান্ড পুনর্মিলনী ২০২৬",
     greeting: "সম্মানিত সুধী,",

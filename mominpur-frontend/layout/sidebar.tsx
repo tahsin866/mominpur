@@ -2,19 +2,42 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { getCurrentUser } from "@/lib/auth";
 
 interface SidebarProps {
   open: boolean;
   onClose: () => void;
 }
 
-const menuItems = [
+/** roles না দিলে শুধু ADMIN দেখবে। */
+const menuItems: { label: string; href: string; icon: React.ReactNode; roles?: string[] }[] = [
   {
     label: "ড্যাশবোর্ড",
     href: "/dashboard",
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+      </svg>
+    ),
+  },
+  {
+    label: "চেক-ইন ও বিতরণ",
+    href: "/dashboard/checkin",
+    roles: ["ADMIN", "VOLUNTEER"],
+    icon: (
+      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.75 4.5h16.5a1.5 1.5 0 011.5 1.5v3.75h-19.5V6a1.5 1.5 0 011.5-1.5zM2.25 12h19.5v6a1.5 1.5 0 01-1.5 1.5H3.75a1.5 1.5 0 01-1.5-1.5v-6zM7.5 9v3m9-3v3" />
+      </svg>
+    ),
+  },
+  {
+    label: "বিতরণ ড্যাশবোর্ড",
+    href: "/dashboard/distribution",
+    roles: ["ADMIN", "VOLUNTEER"],
+    icon: (
+      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17.25v1.5M12 15.75v3M15 13.5v5.25M4.5 19.5h15a.75.75 0 00.75-.75V5.25a.75.75 0 00-.75-.75h-15a.75.75 0 00-.75.75v13.5c0 .414.336.75.75.75z" />
       </svg>
     ),
   },
@@ -82,6 +105,15 @@ const menuItems = [
     ),
   },
   {
+    label: "স্টাফ ব্যবস্থাপনা",
+    href: "/dashboard/staff",
+    icon: (
+      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+    ),
+  },
+  {
     label: "সেটিংস",
     href: "/dashboard/settings",
     icon: (
@@ -95,6 +127,13 @@ const menuItems = [
 
 export default function Sidebar({ open, onClose }: SidebarProps) {
   const pathname = usePathname();
+  const [role, setRole] = useState<string | null>(null);
+
+  useEffect(() => {
+    setRole(getCurrentUser()?.role ?? null);
+  }, []);
+
+  const visibleItems = menuItems.filter((item) => !!role && (item.roles ?? ["ADMIN"]).includes(role));
 
   return (
     <>
@@ -132,7 +171,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
 
         {/* Navigation */}
         <nav className="px-3 py-4 space-y-1">
-          {menuItems.map((item) => {
+          {visibleItems.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link
