@@ -63,8 +63,8 @@ public class Transaction {
      * রেজিস্ট্রেশন ফি + অতিথি ফি। সার্ভারে হিসাব হয়, ক্লায়েন্ট থেকে নেওয়া হয়
      * না।
      */
-    @Column(name = "registration_amount", nullable = false, columnDefinition = "INTEGER DEFAULT 1020")
-    private Integer totalAmount = 1020;
+    @Column(name = "registration_amount", nullable = false, columnDefinition = "INTEGER DEFAULT 510")
+    private Integer totalAmount = 510;
 
     /**
      * ট্রানজেকশনের ধরন: REGISTRATION (নতুন রেজিস্ট্রেশন), GUEST_ADD (পরে অতিথি
