@@ -269,6 +269,8 @@ const en: Dictionary = {
     countdownHours: "hours",
     countdownMinutes: "minutes",
     countdownSeconds: "seconds",
+    countdownNoteTitle: "Important Note",
+    countdownNote: "Registrations made from now on will not receive a crest — only the souvenir (smoronika) will be provided.",
     title: "Reunion Registration Form",
     subtitle: "Please fill in the form below with accurate information.",
     sectionBasic: "Basic Information",

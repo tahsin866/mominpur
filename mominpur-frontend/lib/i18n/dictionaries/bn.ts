@@ -271,6 +271,8 @@ const bn = {
     countdownHours: "ঘণ্টা",
     countdownMinutes: "মিনিট",
     countdownSeconds: "সেকেন্ড",
+    countdownNoteTitle: "বিশেষ নোট",
+    countdownNote: "এখন থেকে যারা রেজিস্ট্রেশন করবেন, তারা ক্রেস্ট পাবেন না — শুধুমাত্র স্মরণিকা প্রদান করা হবে।",
     title: "পুনর্মিলন রেজিস্ট্রেশন ফর্ম",
     subtitle: "সঠিক তথ্য দিয়ে নিচের ফর্মটি পূরণ করুন।",
     sectionBasic: "মৌলিক তথ্য",
