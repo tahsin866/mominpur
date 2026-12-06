@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 /**
- * ঠিকানা — registration_id (ছাত্রদের জন্য) অথবা teacher_id (শিক্ষকদের জন্য) দুটির একটি সেট করা থাকে।
- * ছাত্রদের বিপরীতে দুটি সারি (PERMANENT + CURRENT); শিক্ষকদের একটি সারি (PERMANENT)।
+ * ঠিকানা — registration_id/teacher_id/student_id/donation_id এর একটি সেট করা থাকে।
+ * ছাত্রদের বিপরীতে দুটি সারি (PERMANENT + CURRENT); শিক্ষক ও দাতাদের একটি সারি (PERMANENT)।
  */
 @Entity
 @Table(name = "addresses")
@@ -24,6 +24,9 @@ public class Address {
 
     @Column(name = "student_id")
     private Long studentId;
+
+    @Column(name = "donation_id")
+    private Long donationId;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "address_type", nullable = false)

@@ -53,6 +53,8 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .authorizeHttpRequests(auth -> auth
+                // স্টাফ/ভলান্টিয়ার অ্যাকাউন্ট ম্যানেজমেন্ট — শুধু ADMIN (সাধারণ /api/auth/** permitAll-এর আগে থাকতে হবে)
+                .requestMatchers("/api/auth/staff/**").hasRole("ADMIN")
                 // পাবলিক: লগইন/রেজিস্টার
                 .requestMatchers("/api/auth/**").permitAll()
                 // পাবলিক: রেজিস্ট্রেশন ফরম সাবমিট ও স্ট্যাটাস চেক
@@ -67,8 +69,17 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/messages/submit").permitAll()
                 // পাবলিক: ট্রানজেকশন সাবমিট
                 .requestMatchers(HttpMethod.POST, "/api/transactions/submit").permitAll()
-                // বাকি সব authenticated — অ্যাডমিন অপারেশন
-                .anyRequest().authenticated()
+                // পাবলিক: অনুদান সাবমিট ও ব্যাংক হিসাবের তালিকা
+                .requestMatchers(HttpMethod.POST, "/api/donations/submit").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/donations/bank-accounts").permitAll()
+                // ১৬ ডিসেম্বরের বুথ নির্ধারণ — শুধু ADMIN (একবারই চালানো হবে, ঝুঁকিপূর্ণ অপারেশন)
+                .requestMatchers("/api/event-distribution/assign-booths").hasRole("ADMIN")
+                // সবার নাম/ফোন/আইডি একসাথে পূর্ণ তালিকা — শুধু ADMIN (বাল্ক PII এক্সপোর্ট)
+                .requestMatchers(HttpMethod.GET, "/api/event-distribution/all").hasRole("ADMIN")
+                // বুথ-এ Badge/Crest স্ক্যান ও লুকআপ — ADMIN এবং VOLUNTEER দুজনেই
+                .requestMatchers("/api/event-distribution/**").hasAnyRole("ADMIN", "VOLUNTEER")
+                // বাকি সব — শুধু ADMIN (আগে যেকোনো logged-in user হলেই চলত, এখন role লাগবে)
+                .anyRequest().hasRole("ADMIN")
             )
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)

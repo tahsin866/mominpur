@@ -6,15 +6,18 @@ import html2canvas from "html2canvas-pro";
 import { useLang } from "@/lib/i18n/LanguageProvider";
 
 interface EventCardProps {
+  id: number;
   name: string;
   phone: string;
   guestCount: number;
   studyFrom: string;
   studyTo: string;
   fatherName: string;
+  boothNumber?: number | null;
+  serialNumber?: number | null;
 }
 
-export default function EventCard({ name, phone, guestCount, studyFrom, studyTo, fatherName }: EventCardProps) {
+export default function EventCard({ id, name, phone, guestCount, studyFrom, studyTo, fatherName, boothNumber, serialNumber }: EventCardProps) {
   const { t, num, fmt, fonts, href } = useLang();
   const cardRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
@@ -77,6 +80,37 @@ export default function EventCard({ name, phone, guestCount, studyFrom, studyTo,
       borderRadius: "100px",
       marginBottom: "12px",
       fontWeight: 600,
+    },
+    infoStrip: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "10px 16px",
+      backgroundColor: "#F0FDF4",
+      borderBottom: "1px dashed #DCFCE7",
+    },
+    infoItem: {
+      display: "flex",
+      flexDirection: "column" as const,
+      alignItems: "center",
+      padding: "0 16px",
+    },
+    infoLabel: {
+      fontSize: "10px",
+      fontWeight: 600,
+      letterSpacing: "1px",
+      textTransform: "uppercase" as const,
+      color: "#059669",
+    },
+    infoValue: {
+      fontSize: "16px",
+      fontWeight: 800,
+      color: "#0A3D2A",
+    },
+    infoDivider: {
+      width: "1px",
+      height: "28px",
+      backgroundColor: "#DCFCE7",
     },
     organizationName: {
       fontSize: "20px",
@@ -218,6 +252,28 @@ export default function EventCard({ name, phone, guestCount, studyFrom, studyTo,
               <div style={styles.organizationName}>{t.eventCard.organization}</div>
               <div style={styles.eventName}>{t.eventCard.eventName}</div>
             </div>
+          </div>
+
+          {/* ID / Booth / Serial strip */}
+          <div style={styles.infoStrip}>
+            <div style={styles.infoItem}>
+              <span style={styles.infoLabel}>{t.eventCard.idLabel}</span>
+              <span style={styles.infoValue}>#{id}</span>
+            </div>
+            {boothNumber != null && (
+              <>
+                <div style={styles.infoDivider}></div>
+                <div style={styles.infoItem}>
+                  <span style={styles.infoLabel}>{t.eventCard.boothLabel}</span>
+                  <span style={styles.infoValue}>{boothNumber}</span>
+                </div>
+                <div style={styles.infoDivider}></div>
+                <div style={styles.infoItem}>
+                  <span style={styles.infoLabel}>{t.eventCard.serialLabel}</span>
+                  <span style={styles.infoValue}>{serialNumber}</span>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Body */}

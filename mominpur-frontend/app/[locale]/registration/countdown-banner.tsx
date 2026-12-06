@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { useLang } from "@/lib/i18n/LanguageProvider";
 import { LocalizedText } from "@/lib/i18n/LocalizedText";
 
-const DEADLINE = new Date("2026-11-22T23:59:59+06:00").getTime();
+// ১৬ ডিসেম্বর (অনুষ্ঠানের দিন) সহ রেজিস্ট্রেশন খোলা থাকবে।
+const DEADLINE = new Date("2026-12-16T23:59:59+06:00").getTime();
 
 export default function CountdownBanner() {
   const { t, num, locale } = useLang();
@@ -81,6 +82,37 @@ export default function CountdownBanner() {
                 </span>
               </div>
             ))}
+          </div>
+
+          <div
+            className="mt-3 flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-left"
+            style={{ backgroundColor: "#FFFBEB", borderColor: "#FDE68A" }}
+          >
+            <svg
+              className="mt-0.5 h-4 w-4 shrink-0"
+              style={{ color: "#B45309" }}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"
+              />
+            </svg>
+            <div>
+              <p
+                className="text-[11px] font-bold uppercase tracking-wide"
+                style={{ color: "#B45309" }}
+              >
+                {t.registration.countdownNoteTitle}
+              </p>
+              <p className="mt-0.5 text-[13px] leading-snug" style={{ color: "#92400E" }}>
+                {t.registration.countdownNote}
+              </p>
+            </div>
           </div>
         </div>
       )}

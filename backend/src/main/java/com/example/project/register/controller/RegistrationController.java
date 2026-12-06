@@ -1,6 +1,8 @@
 package com.example.project.register.controller;
 import com.example.project.register.dto.RegistrationDTO;
+import com.example.project.register.model.EventDistribution;
 import com.example.project.register.model.Transaction;
+import com.example.project.register.repository.EventDistributionRepository;
 import com.example.project.register.service.FeeCalculator;
 import com.example.project.register.service.RegistrationService;
 import com.example.project.register.service.TransactionService;
@@ -8,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestController
@@ -20,6 +23,9 @@ public class RegistrationController {
 
     @Autowired
     private TransactionService transactionService;
+
+    @Autowired
+    private EventDistributionRepository eventDistributionRepository;
 
     @PostMapping("/submit")
     public ResponseEntity<?> submitRegistration(@RequestBody RegistrationDTO registration) {
@@ -53,17 +59,24 @@ public class RegistrationController {
     @GetMapping("/check-status")
     public ResponseEntity<?> checkStatus(@RequestParam String phone) {
         return registrationService.getRegistrationByPhone(phone)
-                .map(r -> ResponseEntity.ok((Object) Map.of(
-                    "id", r.getId(),
-                    "name", r.getName(),
-                    "phone", r.getPhone(),
-                    "status", r.getStatus(),
-                    "guestCount", r.getGuestCount() != null ? r.getGuestCount() : 0,
-                    "submittedAt", r.getSubmittedAt() != null ? r.getSubmittedAt().toString() : "",
-                    "studyFrom", r.getStudyFrom() != null ? r.getStudyFrom() : "",
-                    "studyTo", r.getStudyTo() != null ? r.getStudyTo() : "",
-                    "fatherName", r.getFatherName() != null ? r.getFatherName() : ""
-                )))
+                .map(r -> {
+                    EventDistribution distribution = eventDistributionRepository
+                            .findByRegistrationId(r.getId())
+                            .orElse(null);
+                    Map<String, Object> body = new LinkedHashMap<>();
+                    body.put("id", r.getId());
+                    body.put("name", r.getName());
+                    body.put("phone", r.getPhone());
+                    body.put("status", r.getStatus());
+                    body.put("guestCount", r.getGuestCount() != null ? r.getGuestCount() : 0);
+                    body.put("submittedAt", r.getSubmittedAt() != null ? r.getSubmittedAt().toString() : "");
+                    body.put("studyFrom", r.getStudyFrom() != null ? r.getStudyFrom() : "");
+                    body.put("studyTo", r.getStudyTo() != null ? r.getStudyTo() : "");
+                    body.put("fatherName", r.getFatherName() != null ? r.getFatherName() : "");
+                    body.put("boothNumber", distribution != null ? distribution.getBoothNumber() : null);
+                    body.put("serialNumber", distribution != null ? distribution.getSerialNumber() : null);
+                    return ResponseEntity.ok((Object) body);
+                })
                 .orElse(ResponseEntity.notFound().build());
     }
 

@@ -19,4 +19,24 @@ const jsonHeaders = (): HeadersInit => authHeaders({ "Content-Type": "applicatio
 
 const isAuthenticated = (): boolean => Boolean(getToken());
 
-export { getToken, authHeaders, jsonHeaders, isAuthenticated };
+export interface CurrentUser {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  token: string;
+}
+
+/** sessionStorage/localStorage-এ login-এর সময় সেভ হওয়া "user" ব্লব পড়ে — role-ভিত্তিক UI দেখানোর জন্য। */
+const getCurrentUser = (): CurrentUser | null => {
+  try {
+    const raw = sessionStorage.getItem("user") || localStorage.getItem("user");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed?.token ? parsed : null;
+  } catch {
+    return null;
+  }
+};
+
+export { getToken, authHeaders, jsonHeaders, isAuthenticated, getCurrentUser };

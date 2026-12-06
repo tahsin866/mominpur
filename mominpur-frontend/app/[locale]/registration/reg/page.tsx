@@ -77,7 +77,7 @@ export default function RegistrationPage() {
   });
 
   // ব্যাকএন্ডের FeeCalculator.java-র সাথে মিল রাখতে হবে।
-  const REGISTRATION_FEE = 1020;
+  const REGISTRATION_FEE = 510;
   const GUEST_FEE = 510;
   const MAX_GUESTS = 2;
 

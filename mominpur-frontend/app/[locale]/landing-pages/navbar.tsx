@@ -11,8 +11,8 @@ export function LandingNavbar() {
   const { t, href } = useLang();
 
   const navLinks = [
-    { label: t.nav.about, href: "/#about" },
     { label: t.nav.checkStatus, href: "/status" },
+    { label: t.nav.donation, href: "/donation" },
     { label: t.nav.contact, href: "/#contact" },
   ];
 

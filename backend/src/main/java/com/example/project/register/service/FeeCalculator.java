@@ -7,7 +7,7 @@ package com.example.project.register.service;
 public final class FeeCalculator {
 
     /** নিজের রেজিস্ট্রেশন ফি। */
-    public static final int REGISTRATION_FEE = 1020;
+    public static final int REGISTRATION_FEE = 510;
 
     /** প্রতি অতিথির ফি। */
     public static final int GUEST_FEE = 510;

@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -66,11 +67,15 @@ public class TransactionService {
     public Transaction updateStatus(Long id, String newStatus) {
         Transaction transaction = transactionRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Transaction not found with id: " + id));
-        transaction.setStatus(newStatus.toUpperCase());
+        String normalized = newStatus.toUpperCase();
+        transaction.setStatus(normalized);
+        if ("APPROVED".equals(normalized) && transaction.getApprovedAt() == null) {
+            transaction.setApprovedAt(LocalDateTime.now());
+        }
         Transaction saved = transactionRepository.save(transaction);
 
         // GUEST_ADD ট্রানজেকশন approve হলে রেজিস্ট্রেশনের guestCount আপডেট হবে
-        if ("APPROVED".equals(newStatus.toUpperCase()) && "GUEST_ADD".equals(transaction.getType())) {
+        if ("APPROVED".equals(normalized) && "GUEST_ADD".equals(transaction.getType())) {
             Registration registration = registrationRepository.findById(transaction.getRegistrationId())
                     .orElseThrow(() -> new RuntimeException("রেজিস্ট্রেশন খুঁজে পাওয়া যায়নি"));
             int additionalGuests = transaction.getTotalAmount() / FeeCalculator.GUEST_FEE;
