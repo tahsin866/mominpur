@@ -111,7 +111,7 @@ public class SslWirelessClient {
         return results;
     }
 
-    /** SMS body-র শুরুতে "{company} " বসায় (BTRC non-masking requirement), ইতিমধ্যে থাকলে দুবার বসে না। */
+    /** SMS body-র শুরুতে "{company}" আর তারপর নতুন লাইন বসায় (BTRC non-masking requirement), ইতিমধ্যে থাকলে দুবার বসে না। */
     private String withCompanyTag(String text) {
         if (text == null) {
             return text;
@@ -120,6 +120,7 @@ public class SslWirelessClient {
             return text;
         }
         String prefix = "{" + companyName.trim() + "}";
-        return text.startsWith(prefix) ? text : prefix + " " + text;
+        // ট্যাগ প্রথম লাইনে, তারপর নতুন লাইনে আসল মেসেজ
+        return text.startsWith(prefix) ? text : prefix + "\n" + text;
     }
 }
