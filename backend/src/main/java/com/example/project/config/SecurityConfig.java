@@ -78,6 +78,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/event-distribution/all").hasRole("ADMIN")
                 // বুথ-এ Badge/Crest স্ক্যান ও লুকআপ — ADMIN এবং VOLUNTEER দুজনেই
                 .requestMatchers("/api/event-distribution/**").hasAnyRole("ADMIN", "VOLUNTEER")
+                // বাল্ক SMS ব্রডকাস্ট — শুধু ADMIN
+                .requestMatchers("/api/sms/**").hasRole("ADMIN")
                 // বাকি সব — শুধু ADMIN (আগে যেকোনো logged-in user হলেই চলত, এখন role লাগবে)
                 .anyRequest().hasRole("ADMIN")
             )
