@@ -13,8 +13,8 @@ services:
       - SPRING_DATASOURCE_USERNAME=mominpur_user
       - SPRING_DATASOURCE_PASSWORD=7xr&d6Wn@XQm4aK&
       - UPLOAD_DIR=/root/storage
-      - SSL_SMS_API_TOKEN=2fjygcgt-oscb56hv-wsac5uzl-wqgtntfp-ddhibgsq
-      - SSL_SMS_SID=YAQUBNONAPI
+      - SSL_SMS_API_TOKEN=${SSL_SMS_API_TOKEN}
+      - SSL_SMS_SID=${SSL_SMS_SID}
     volumes:
       - "/root/storage:/root/storage"
     restart: always
