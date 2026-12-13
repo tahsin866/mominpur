@@ -15,6 +15,7 @@ services:
       - UPLOAD_DIR=/root/storage
       - SSL_SMS_API_TOKEN=${SSL_SMS_API_TOKEN}
       - SSL_SMS_SID=${SSL_SMS_SID}
+      - SSL_SMS_COMPANY_NAME=${SSL_SMS_COMPANY_NAME:-abnayemuminpur}
     volumes:
       - "/root/storage:/root/storage"
     restart: always

@@ -31,6 +31,10 @@ public class SslWirelessClient {
     @Value("${sms.ssl-wireless.sid:}")
     private String sid;
 
+    /** BTRC non-masking নিয়ম: প্রতিটা SMS body অবশ্যই "{company} " দিয়ে শুরু হতে হবে, নাহলে "Invalid Nonmasking SMS format" আসে। */
+    @Value("${sms.ssl-wireless.company-name:abnayemuminpur}")
+    private String companyName;
+
     private final RestTemplate restTemplate = new RestTemplate();
 
     public record Recipient(String msisdn, String text, String csmsId) {
@@ -52,7 +56,7 @@ public class SslWirelessClient {
                 .map(r -> {
                     Map<String, String> item = new LinkedHashMap<>();
                     item.put("msisdn", r.msisdn());
-                    item.put("text", r.text());
+                    item.put("text", withCompanyTag(r.text()));
                     item.put("csms_id", r.csmsId());
                     return item;
                 })
@@ -105,5 +109,17 @@ public class SslWirelessClient {
             }
         }
         return results;
+    }
+
+    /** SMS body-র শুরুতে "{company} " বসায় (BTRC non-masking requirement), ইতিমধ্যে থাকলে দুবার বসে না। */
+    private String withCompanyTag(String text) {
+        if (text == null) {
+            return text;
+        }
+        if (companyName == null || companyName.isBlank()) {
+            return text;
+        }
+        String prefix = "{" + companyName.trim() + "}";
+        return text.startsWith(prefix) ? text : prefix + " " + text;
     }
 }
