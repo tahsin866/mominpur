@@ -17,6 +17,8 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
 
     long countByStatus(String status);
 
+    List<Registration> findByStatus(String status);
+
     List<Registration> findTop5ByOrderBySubmittedAtDesc();
 
     @Query("SELECT COUNT(r) FROM Registration r WHERE r.submittedAt >= :start AND r.submittedAt < :end")
