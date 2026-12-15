@@ -80,6 +80,9 @@ public class SecurityConfig {
                 .requestMatchers("/api/event-distribution/**").hasAnyRole("ADMIN", "VOLUNTEER")
                 // বাল্ক SMS ব্রডকাস্ট — শুধু ADMIN
                 .requestMatchers("/api/sms/**").hasRole("ADMIN")
+                // রেজিস্ট্রেশন মেনু — ADMIN ও VOLUNTEER দুজনেই দেখতে পাবে (শুধু GET, approve/reject/edit/delete ADMIN-only থাকবে নিচের anyRequest()-এ)
+                .requestMatchers(HttpMethod.GET, "/api/registrations/all", "/api/registrations/{id}", "/api/registrations/stats").hasAnyRole("ADMIN", "VOLUNTEER")
+                .requestMatchers(HttpMethod.GET, "/api/transactions/all", "/api/transactions/{id}").hasAnyRole("ADMIN", "VOLUNTEER")
                 // বাকি সব — শুধু ADMIN (আগে যেকোনো logged-in user হলেই চলত, এখন role লাগবে)
                 .anyRequest().hasRole("ADMIN")
             )

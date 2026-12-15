@@ -75,7 +75,7 @@ export default function Navbar({ onToggleSidebar }: NavbarProps) {
             <p id={`${id}-name`} suppressHydrationWarning className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
               {user?.name || "Admin"}
             </p>
-            <p className="text-[10px] text-zinc-400 dark:text-zinc-500">
+            <p className="text-[10px] text-zinc-400 dark:text-zinc-500" suppressHydrationWarning>
               {user?.role || "ADMIN"}
             </p>
           </div>
