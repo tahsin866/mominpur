@@ -35,7 +35,7 @@ public class EventDistributionService {
     private RegistrationRepository registrationRepository;
 
     public EventDistributionDTO lookupByPhone(String phone) {
-        Registration registration = registrationRepository.findByPhone(phone)
+        Registration registration = registrationRepository.findByPhoneNormalized(phone.trim())
                 .orElseThrow(() -> new RuntimeException("এই মোবাইল নম্বরে কোনো রেজিস্ট্রেশন পাওয়া যায়নি।"));
         if (!"APPROVED".equals(registration.getStatus())) {
             throw new RuntimeException("এই রেজিস্ট্রেশন এখনো অনুমোদিত হয়নি।");
