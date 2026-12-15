@@ -680,6 +680,7 @@ export default function RegList() {
   const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
+  const [filterId, setFilterId] = useState("");
   const [filterCountry, setFilterCountry] = useState("");
   const [filterDivision, setFilterDivision] = useState("");
   const [filterDistrict, setFilterDistrict] = useState("");
@@ -756,6 +757,7 @@ export default function RegList() {
         const q = search.toLowerCase();
         if (![r.name, r.fatherName, r.phone, r.whatsapp].some((v) => v?.toLowerCase().includes(q))) return false;
       }
+      if (filterId && String(r.id) !== filterId.trim()) return false;
       if (filterStatus === "GUEST_PENDING") {
         if (!transactions.some((t) => t.registrationId === r.id && t.type === "GUEST_ADD" && t.status === "PENDING")) return false;
       } else if (filterStatus && r.status !== filterStatus) return false;
@@ -777,23 +779,23 @@ export default function RegList() {
       if (da !== db) return db - da;
       return b.id - a.id;
     });
-  }, [registrations, transactions, search, filterStatus, filterCountry, filterDivision, filterDistrict, filterThana, filterOccupation, filterDepartment, filterBloodGroup, filterReceiver]);
+  }, [registrations, transactions, search, filterId, filterStatus, filterCountry, filterDivision, filterDistrict, filterThana, filterOccupation, filterDepartment, filterBloodGroup, filterReceiver]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const pagedRows = filtered.slice((page - 1) * pageSize, page * pageSize);
 
   useEffect(() => {
     setPage(1);
-  }, [search, filterStatus, filterCountry, filterDivision, filterDistrict, filterThana, filterOccupation, filterDepartment, filterBloodGroup, filterReceiver]);
+  }, [search, filterId, filterStatus, filterCountry, filterDivision, filterDistrict, filterThana, filterOccupation, filterDepartment, filterBloodGroup, filterReceiver]);
 
   useEffect(() => {
     if (page > totalPages) setPage(totalPages);
   }, [page, totalPages]);
 
-  const hasFilters = !!(search || filterStatus || filterCountry || filterDivision || filterDistrict || filterThana || filterOccupation || filterDepartment || filterBloodGroup || filterReceiver);
+  const hasFilters = !!(search || filterId || filterStatus || filterCountry || filterDivision || filterDistrict || filterThana || filterOccupation || filterDepartment || filterBloodGroup || filterReceiver);
 
   const clearFilters = () => {
-    setSearch(""); setFilterStatus(""); setFilterCountry(""); setFilterDivision(""); setFilterDistrict(""); setFilterThana(""); setFilterOccupation(""); setFilterDepartment(""); setFilterBloodGroup(""); setFilterReceiver("");
+    setSearch(""); setFilterId(""); setFilterStatus(""); setFilterCountry(""); setFilterDivision(""); setFilterDistrict(""); setFilterThana(""); setFilterOccupation(""); setFilterDepartment(""); setFilterBloodGroup(""); setFilterReceiver("");
   };
 
   const getTransaction = (regId: number) => transactions.find((t) => t.registrationId === regId && t.type !== "GUEST_ADD");
@@ -994,6 +996,13 @@ export default function RegList() {
               className="text-sm pl-8 pr-3 py-2 w-44 border border-zinc-200 rounded-lg bg-zinc-50/50 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-colors"
             />
           </div>
+          <input
+            type="text"
+            placeholder="ID দিয়ে খুঁজুন"
+            value={filterId}
+            onChange={(e) => setFilterId(e.target.value)}
+            className="text-sm px-3 py-2 w-28 border border-zinc-200 rounded-lg bg-zinc-50/50 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-colors"
+          />
           <select value={filterCountry} onChange={(e) => { setFilterCountry(e.target.value); setFilterDivision(""); setFilterDistrict(""); setFilterThana(""); }} className={selectClass}>
             <option value="">সব দেশ</option>
             {countries.map((c) => <option key={c} value={c}>{c}</option>)}

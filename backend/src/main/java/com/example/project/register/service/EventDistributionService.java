@@ -35,8 +35,10 @@ public class EventDistributionService {
     private RegistrationRepository registrationRepository;
 
     public EventDistributionDTO lookupByPhone(String phone) {
-        String normalizedPhone = normalizePhone(phone);
-        Registration registration = registrationRepository.findByPhone(normalizedPhone)
+        // প্রথমে +/space mismatch সামলে হুবহু DB ফরম্যাটে মেলানো হয় (বিদেশি নম্বরের জন্য),
+        // না পেলে BD লোকাল ফরম্যাটে normalize করে আবার চেষ্টা (শুরুর 0/880 prefix মিসিং হলে)।
+        Registration registration = registrationRepository.findByPhoneNormalized(phone.trim())
+                .or(() -> registrationRepository.findByPhone(normalizePhone(phone)))
                 .orElseThrow(() -> new RuntimeException("এই মোবাইল নম্বরে কোনো রেজিস্ট্রেশন পাওয়া যায়নি।"));
         if (!"APPROVED".equals(registration.getStatus())) {
             throw new RuntimeException("এই রেজিস্ট্রেশন এখনো অনুমোদিত হয়নি।");
