@@ -35,7 +35,10 @@ public class EventDistributionService {
     private RegistrationRepository registrationRepository;
 
     public EventDistributionDTO lookupByPhone(String phone) {
+        // প্রথমে +/space mismatch সামলে হুবহু DB ফরম্যাটে মেলানো হয় (বিদেশি নম্বরের জন্য),
+        // না পেলে BD লোকাল ফরম্যাটে normalize করে আবার চেষ্টা (শুরুর 0/880 prefix মিসিং হলে)।
         Registration registration = registrationRepository.findByPhoneNormalized(phone.trim())
+                .or(() -> registrationRepository.findByPhone(normalizePhone(phone)))
                 .orElseThrow(() -> new RuntimeException("এই মোবাইল নম্বরে কোনো রেজিস্ট্রেশন পাওয়া যায়নি।"));
         if (!"APPROVED".equals(registration.getStatus())) {
             throw new RuntimeException("এই রেজিস্ট্রেশন এখনো অনুমোদিত হয়নি।");
@@ -269,6 +272,18 @@ public class EventDistributionService {
         result.put("neitherGiven", neitherGiven);
         result.put("boothStats", boothStats);
         return result;
+    }
+
+    private String normalizePhone(String phone) {
+        if (phone == null) return "";
+        String digits = phone.replaceAll("[^0-9]", "");
+        if (digits.startsWith("880")) {
+            return "0" + digits.substring(3);
+        }
+        if (digits.startsWith("0")) {
+            return digits;
+        }
+        return "0" + digits;
     }
 
     private int parseYear(String value) {

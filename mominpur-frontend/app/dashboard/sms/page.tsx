@@ -28,6 +28,20 @@ interface TestSendResponse {
   errorMessage: string | null;
 }
 
+// ব্যাকএন্ড (SslWirelessClient) BTRC নিয়ম মেনে প্রতিটা SMS-এর শুরুতে এই ট্যাগ বসায় —
+// প্রিভিউ আর অক্ষর-গণনায় যেন আসল SMS-টাই দেখা যায়, তাই এখানেও যোগ করা হয়।
+const SMS_COMPANY_TAG = "{abnayemuminpur}\n";
+
+// বাংলা (Unicode) SMS: ১টা SMS-এ ৭০ অক্ষর, বড় হলে প্রতি অংশে ৬৭। শুধু ইংরেজি হলে ১৬০ / ১৫৩।
+function smsParts(text: string): { chars: number; parts: number; unicode: boolean } {
+  const chars = [...text].length;
+  const unicode = /[^\x00-\x7F]/.test(text);
+  const single = unicode ? 70 : 160;
+  const multi = unicode ? 67 : 153;
+  const parts = chars === 0 ? 0 : chars <= single ? 1 : Math.ceil(chars / multi);
+  return { chars, parts, unicode };
+}
+
 const PLACEHOLDERS: { label: string; token: string }[] = [
   { label: "নাম", token: "{{name}}" },
   { label: "আইডি", token: "{{id}}" },
@@ -154,19 +168,21 @@ export default function SmsBroadcastPage() {
     return () => clearInterval(interval);
   }, [activeBroadcast, loadHistory]);
 
-  const insertPlaceholder = (token: string) => {
+  // বাটন চাপলে শুধু {{token}} না বসিয়ে "লেবেল: {{token}}" বসানো হয়, আর আগে লেখা থাকলে নতুন লাইনে —
+  // নাহলে সব মান জোড়া লেগে "তাহসিন আব্দুল্লাহ175200920110333" এর মতো হয়ে যায়।
+  const insertPlaceholder = (label: string, token: string) => {
     const el = textareaRef.current;
-    if (!el) {
-      setMessage((prev) => prev + token);
-      return;
-    }
-    const start = el.selectionStart ?? message.length;
-    const end = el.selectionEnd ?? message.length;
-    const next = message.slice(0, start) + token + message.slice(end);
+    const start = el?.selectionStart ?? message.length;
+    const end = el?.selectionEnd ?? message.length;
+    const before = message.slice(0, start);
+    const needsBreak = before.length > 0 && !/\s$/.test(before);
+    const snippet = `${needsBreak ? "\n" : ""}${label}: ${token}`;
+    const next = before + snippet + message.slice(end);
     setMessage(next);
+    if (!el) return;
     requestAnimationFrame(() => {
       el.focus();
-      const cursor = start + token.length;
+      const cursor = start + snippet.length;
       el.setSelectionRange(cursor, cursor);
     });
   };
@@ -288,7 +304,7 @@ export default function SmsBroadcastPage() {
               <button
                 key={p.token}
                 type="button"
-                onClick={() => insertPlaceholder(p.token)}
+                onClick={() => insertPlaceholder(p.label, p.token)}
                 className="px-2.5 py-1 text-xs font-medium rounded-md bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/20 dark:text-emerald-400 dark:hover:bg-emerald-900/40 transition-colors"
               >
                 {p.label}
@@ -322,7 +338,18 @@ export default function SmsBroadcastPage() {
                   <span className="text-emerald-600 dark:text-emerald-400">{preview.recipientCount} জন</span> APPROVED
                   শিক্ষার্থী পাবে
                 </p>
-                <p className="text-sm text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap">{preview.renderedMessage}</p>
+                <p className="text-sm text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap">
+                  {SMS_COMPANY_TAG + preview.renderedMessage}
+                </p>
+                {(() => {
+                  const info = smsParts(SMS_COMPANY_TAG + preview.renderedMessage);
+                  return (
+                    <p className={`text-xs mt-2 ${info.parts > 3 ? "text-amber-600" : "text-zinc-400"}`}>
+                      {info.chars} অক্ষর · {info.parts}টি SMS{info.unicode ? " (বাংলা)" : ""} — প্রতি জনে {info.parts}টি SMS-এর
+                      খরচ পড়বে
+                    </p>
+                  );
+                })()}
               </>
             ) : null}
           </div>
