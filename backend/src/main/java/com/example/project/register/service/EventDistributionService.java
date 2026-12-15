@@ -35,7 +35,8 @@ public class EventDistributionService {
     private RegistrationRepository registrationRepository;
 
     public EventDistributionDTO lookupByPhone(String phone) {
-        Registration registration = registrationRepository.findByPhone(phone)
+        String normalizedPhone = normalizePhone(phone);
+        Registration registration = registrationRepository.findByPhone(normalizedPhone)
                 .orElseThrow(() -> new RuntimeException("এই মোবাইল নম্বরে কোনো রেজিস্ট্রেশন পাওয়া যায়নি।"));
         if (!"APPROVED".equals(registration.getStatus())) {
             throw new RuntimeException("এই রেজিস্ট্রেশন এখনো অনুমোদিত হয়নি।");
@@ -269,6 +270,18 @@ public class EventDistributionService {
         result.put("neitherGiven", neitherGiven);
         result.put("boothStats", boothStats);
         return result;
+    }
+
+    private String normalizePhone(String phone) {
+        if (phone == null) return "";
+        String digits = phone.replaceAll("[^0-9]", "");
+        if (digits.startsWith("880")) {
+            return "0" + digits.substring(3);
+        }
+        if (digits.startsWith("0")) {
+            return digits;
+        }
+        return "0" + digits;
     }
 
     private int parseYear(String value) {
